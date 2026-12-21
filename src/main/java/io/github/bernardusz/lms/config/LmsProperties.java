@@ -15,7 +15,8 @@ public record LmsProperties(
         String name,
         String shortName,
         String academicYear,
-        String logoPath
+        String logoPath,
+        String googleFontsUrl
     ) {
     }
 
@@ -30,7 +31,9 @@ public record LmsProperties(
         String primaryBgLight,
         String primaryBgDark,
         String secondaryBgLight,
-        String secondaryBgDark
+        String secondaryBgDark,
+        String fontPrimary,
+        String fontSecondary
     ) {
     }
 

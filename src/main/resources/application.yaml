@@ -59,6 +59,7 @@ lms:
     short-name: ${SCHOOL_SHORT_NAME:}
     academic-year: ${SCHOOL_ACADEMIC_YEAR:}
     logo: ${SCHOOL_LOGO:./logo.png}
+    google-fonts-url: ${SCHOOL_GOOGLE_FONTS_URL:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap}
   theme:
     primary: ${THEME_PRIMARY:}
     secondary: ${THEME_SECONDARY:}
@@ -71,6 +72,8 @@ lms:
     primary-bg-dark: ${THEME_PRIMARY_BG_DARK:}
     secondary-bg-light: ${THEME_SECONDARY_BG_LIGHT:}
     secondary-bg-dark: ${THEME_SECONDARY_BG_DARK:}
+    font-primary: ${THEME_FONT_PRIMARY:Inter}
+    font-secondary: ${THEME_FONT_SECONDARY:Inter}
   auth:
     allowed-email-domains: ${ALLOWED_EMAIL_DOMAINS:}
     initial-admin-emails: ${INITIAL_ADMIN_EMAILS:}

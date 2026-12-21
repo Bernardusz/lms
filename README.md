@@ -254,6 +254,7 @@ erDiagram
 - SCHOOL_SHORT_NAME= Nama panggilan sekolah pendek
 - SCHOOL_ACADEMIC_YEAR= Tahun akademik sekolah
 - SCHOOL_LOGO= Logo file sekolah di direktori yang sama (./logo.png)
+- SCHOOL_GOOGLE_FONTS_URL= Google Fonts URL untuk font kustom sekolah (default: Inter)
 - THEME_PRIMARY= Warna primary website sekolah
 - THEME_SECONDARY= Warna secondary website sekolah
 - THEME_TERTIARY= Warna tertiary website sekolah
@@ -265,6 +266,8 @@ erDiagram
 - THEME_PRIMARY_BG_DARK= Warna background mode gelap
 - THEME_SECONDARY_BG_LIGHT= Warna background secondary mode terang
 - THEME_SECONDARY_BG_DARK= Warna background secondary mode gelap
+- THEME_FONT_PRIMARY= Nama font primary (default: Inter)
+- THEME_FONT_SECONDARY= Nama font secondary (default: Inter)
 - POSTGRES_DB= Nama database dalam Server PostgreSQL
 - POSTGRES_USER= Nama user dalam database
 - POSTGRES_PASSWORD= Password user

@@ -33,3 +33,5 @@ build/
 .vscode/
 .env
 logo.png
+
+node_modules/
