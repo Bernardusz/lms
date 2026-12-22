@@ -1,5 +1,8 @@
 package io.github.bernardusz.lms.dashboard;
 
+import io.github.bernardusz.lms.user.UserSecurity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.core.oidc.user.OidcUser;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 
@@ -19,5 +22,14 @@ public class DashboardController {
     @GetMapping("/dashboard/students")
     public String getStudentDashboard() {
         return "dashboard/student";
+    }
+
+    @GetMapping
+    public String getDashboard(@AuthenticationPrincipal UserSecurity userSecurity){
+        return switch (userSecurity.role()) {
+            case "ADMIN" -> "redirect:/dashboard/admins";
+            case "TEACHER" -> "redirect:/dashboard/teachers";
+            default -> "redirect:/dashboard/students";
+        };
     }
 }

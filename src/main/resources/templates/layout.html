@@ -41,6 +41,22 @@
     <link th:href="@{/css/output.css}" rel="stylesheet">
 </head>
 <body th:fragment="body(content)">
+    <header th:fragment="header">
+        <nav class="bg-[var(--color-primary)] text-[var(--color-primary-fg)] px-4 py-3">
+            <div class="container mx-auto flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <img th:if="${lms.school.logoPath}" th:src="${lms.school.logoPath}" alt="Logo" class="h-8 w-8 rounded">
+                    <span class="font-bold text-lg" th:text="${lms.school.name}">School Name</span>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a th:href="@{/}" class="hover:opacity-80">Home</a>
+                    <form th:action="@{/logout}" method="post">
+                        <button type="submit" class="hover:opacity-80">Logout</button>
+                    </form>
+                </div>
+            </div>
+        </nav>
+    </header>
     <div th:replace="${content}"></div>
 </body>
 </html>

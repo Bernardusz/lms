@@ -41,15 +41,12 @@ public class SecurityConfig {
             )
             .authorizeHttpRequests(authorize -> authorize
                 .requestMatchers(
-
+        "/login",
                     "/error",
                     "/css/**",
                     "/js/**",
                     "/images/**"
                 ).permitAll()
-                .requestMatchers(
-                    "/login"
-                ).anonymous()
                 .requestMatchers("/onboarding/**", "/post-login").authenticated()
                 .requestMatchers("/teacher/**").hasRole("TEACHER")
                 .requestMatchers("/student/**").hasRole("STUDENT")
@@ -57,6 +54,7 @@ public class SecurityConfig {
                 .anyRequest().authenticated()
             )
             .oauth2Login(oauth -> oauth
+                .loginPage("/login")
                 .userInfoEndpoint(userInfo -> userInfo.oidcUserService(oidcUserService))
                 .defaultSuccessUrl("/post-login", true)
             )
