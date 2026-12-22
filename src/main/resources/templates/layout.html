@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head>
+<head th:fragment="head(title)">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title} + ' | ' + ${lms.school.name}">LMS</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link th:href="${lms.school.googleFontsUrl}" rel="stylesheet">
@@ -11,37 +12,59 @@
             --color-primary: [[${lms.theme.primary}]];
             --color-secondary: [[${lms.theme.secondary}]];
             --color-tertiary: [[${lms.theme.tertiary}]];
-            --color-primary-fg-light: [[${lms.theme.primaryFgLight}]];
-            --color-primary-fg-dark: [[${lms.theme.primaryFgDark}]];
-            --color-secondary-fg-light: [[${lms.theme.secondaryFgLight}]];
-            --color-secondary-fg-dark: [[${lms.theme.secondaryFgDark}]];
-            --color-primary-bg-light: [[${lms.theme.primaryBgLight}]];
-            --color-primary-bg-dark: [[${lms.theme.primaryBgDark}]];
-            --color-secondary-bg-light: [[${lms.theme.secondaryBgLight}]];
-            --color-secondary-bg-dark: [[${lms.theme.secondaryBgDark}]];
+            /*--color-primary-fg-light: [[${lms.theme.primaryFgLight}]];*/
+            /*--color-primary-fg-dark: [[${lms.theme.primaryFgDark}]];*/
+            /*--color-secondary-fg-light: [[${lms.theme.secondaryFgLight}]];*/
+            /*--color-secondary-fg-dark: [[${lms.theme.secondaryFgDark}]];*/
+            /*--color-primary-bg-light: [[${lms.theme.primaryBgLight}]];*/
+            /*--color-primary-bg-dark: [[${lms.theme.primaryBgDark}]];*/
+            /*--color-secondary-bg-light: [[${lms.theme.secondaryBgLight}]];*/
+            /*--color-secondary-bg-dark: [[${lms.theme.secondaryBgDark}]];*/
             --font-primary: [[${lms.theme.fontPrimary}]];
             --font-secondary: [[${lms.theme.fontSecondary}]];
-        }
 
-        .dark {
-            --color-primary-bg: [[${lms.theme.primaryBgDark}]];
-            --color-secondary-bg: [[${lms.theme.secondaryBgDark}]];
-            --color-primary-fg: [[${lms.theme.primaryFgDark}]];
-            --color-secondary-fg: [[${lms.theme.secondaryFgDark}]];
-        }
-
-        html:not(.dark) {
             --color-primary-bg: [[${lms.theme.primaryBgLight}]];
             --color-secondary-bg: [[${lms.theme.secondaryBgLight}]];
             --color-primary-fg: [[${lms.theme.primaryFgLight}]];
             --color-secondary-fg: [[${lms.theme.secondaryFgLight}]];
+        }
+
+        :root.dark {
+            --color-primary-bg: [[${lms.theme.primaryBgDark}]];
+            --color-secondary-bg: [[${lms.theme.secondaryBgDark}]];
+            --color-primary-fg: [[${lms.theme.primaryFgDark}]];
+            --color-secondary-fg: [[${lms.theme.secondaryFgDark}]];
         }
     </style>
     <script th:src="@{/js/htmx.min.js}"></script>
     <script th:src="@{/js/alpine.min.js}" defer></script>
     <link th:href="@{/css/output.css}" rel="stylesheet">
 </head>
-<body>
-<div th:replace="${content}"></div>
+<body th:fragment="body(content)">
+    <header th:fragment="header">
+        <nav class="bg-[var(--color-primary)] text-[var(--color-primary-fg)] px-4 py-3">
+            <div class="container mx-auto flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <img th:if="${lms.school.logoPath}" th:src="${lms.school.logoPath}" alt="Logo" class="h-8 w-8 rounded">
+                    <span class="font-bold text-lg" th:text="${lms.school.name}">School Name</span>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a th:href="@{/}" class="hover:opacity-80">Home</a>
+                    <form th:action="@{/logout}" method="post">
+                        <button type="submit" class="hover:opacity-80">Logout</button>
+                    </form>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div th:replace="${content}"></div>
 </body>
 </html>
+
+<th:block th:fragment="layout(title, content)">
+    <!DOCTYPE html>
+    <html xmlns:th="http://www.thymeleaf.org">
+    <div th:replace="~{layout :: head(${title})}"></div>
+    <div th:replace="~{layout :: body(${content})}"></div>
+    </html>
+</th:block>

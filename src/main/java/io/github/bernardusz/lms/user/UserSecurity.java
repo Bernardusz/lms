@@ -1,64 +1,58 @@
 package io.github.bernardusz.lms.user;
 
-import io.github.bernardusz.lms.jooq.tables.records.UsersRecord;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.oauth2.core.oidc.OidcIdToken;
 import org.springframework.security.oauth2.core.oidc.OidcUserInfo;
 import org.springframework.security.oauth2.core.oidc.user.OidcUser;
 
+import java.io.Serializable;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
 public record UserSecurity(
-    UsersRecord user,
-    OidcUser oidcUser
-) implements OidcUser {
+    UUID userId,
+    String email,
+    String fullName,
+    String nisNip,
+    String role,
+    String accountStatus,
+    boolean profileCompleted,
+    Map<String, Object> claims
+) implements OidcUser, Serializable {
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
-        if ("HIBERNATED".equals(user.getAccountStatus())) {
+        if ("HIBERNATED".equals(accountStatus)) {
             return List.of();
         }
-        return List.of(new SimpleGrantedAuthority("ROLE_" + user.getRole()));
-    }
-
-    public UUID userId() {
-        return user.getId();
-    }
-
-    public String role() {
-        return user.getRole();
-    }
-
-    public boolean profileCompleted() {
-        return Boolean.TRUE.equals(user.getProfileCompleted());
+        return List.of(new SimpleGrantedAuthority("ROLE_" + role));
     }
 
     @Override
     public Map<String, Object> getAttributes() {
-        return oidcUser.getAttributes();
+        return claims;
     }
 
     @Override
     public Map<String, Object> getClaims() {
-        return oidcUser.getClaims();
+        return claims;
     }
 
     @Override
     public OidcUserInfo getUserInfo() {
-        return oidcUser.getUserInfo();
+        return null;
     }
 
     @Override
     public OidcIdToken getIdToken() {
-        return oidcUser.getIdToken();
+        return null;
     }
 
     @Override
     public String getName() {
-        return user.getEmail();
+        return email;
     }
 }

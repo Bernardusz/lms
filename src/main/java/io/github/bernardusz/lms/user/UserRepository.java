@@ -58,6 +58,16 @@ public class UserRepository {
         return createdOrExisting;
     }
 
+    public void updateProfile(String email, String fullName, String nisNip) {
+        String normalized = normalizeEmail(email);
+        dsl.update(USERS)
+            .set(USERS.FULL_NAME, fullName)
+            .set(USERS.NIS_NIP, nisNip)
+            .set(USERS.PROFILE_COMPLETED, true)
+            .where(USERS.EMAIL.eq(normalized))
+            .execute();
+    }
+
     private static String normalizeEmail(String email) {
         return email.trim().toLowerCase(Locale.ROOT);
     }

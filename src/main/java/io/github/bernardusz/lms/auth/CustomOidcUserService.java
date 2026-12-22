@@ -11,6 +11,7 @@ import org.springframework.security.oauth2.core.OAuth2Error;
 import org.springframework.security.oauth2.core.oidc.user.OidcUser;
 import org.springframework.stereotype.Service;
 
+import java.io.Serializable;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -84,7 +85,16 @@ public class CustomOidcUserService extends OidcUserService {
             );
         }
 
-        return new UserSecurity(userRecord, oidcUser);
+        return new UserSecurity(
+            userRecord.getId(),
+            userRecord.getEmail(),
+            userRecord.getFullName(),
+            userRecord.getNisNip(),
+            userRecord.getRole(),
+            userRecord.getAccountStatus(),
+            Boolean.TRUE.equals(userRecord.getProfileCompleted()),
+            extractSerializableClaims(oidcUser)
+        );
     }
 
     private boolean isEmailAllowed(String email) {
@@ -108,5 +118,18 @@ public class CustomOidcUserService extends OidcUserService {
             .map(s -> s.trim().toLowerCase(Locale.ROOT))
             .filter(s -> !s.isEmpty())
             .collect(Collectors.toUnmodifiableSet());
+    }
+
+    private Map<String, Object> extractSerializableClaims(OidcUser oidcUser) {
+        Map<String, Object> safeClaims = new LinkedHashMap<>();
+        if (oidcUser == null || oidcUser.getClaims() == null) {
+            return safeClaims;
+        }
+        oidcUser.getClaims().forEach((key, value) -> {
+            if (key != null && value instanceof Serializable) {
+                safeClaims.put(key, value);
+            }
+        });
+        return Map.copyOf(safeClaims);
     }
 }

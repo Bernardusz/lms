@@ -20,29 +20,34 @@ public class SecurityConfig {
 
     private final CustomOidcUserService oidcUserService;
     private final LmsProperties lmsProperties;
+    private final ProfileCompletionFilter profileCompletionFilter;
 
     public SecurityConfig(
         CustomOidcUserService oidcUserService,
-        LmsProperties lmsProperties
+        LmsProperties lmsProperties,
+        ProfileCompletionFilter profileCompletionFilter
     ) {
         this.oidcUserService = oidcUserService;
         this.lmsProperties = lmsProperties;
+        this.profileCompletionFilter = profileCompletionFilter;
     }
 
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
+            .addFilterBefore(profileCompletionFilter, org.springframework.security.web.access.intercept.AuthorizationFilter.class)
             .sessionManagement(session ->
                 session.sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED)
             )
             .authorizeHttpRequests(authorize -> authorize
                 .requestMatchers(
-                    "/login",
+        "/login",
                     "/error",
                     "/css/**",
                     "/js/**",
                     "/images/**"
                 ).permitAll()
+                .requestMatchers("/onboarding/**", "/post-login").authenticated()
                 .requestMatchers("/teacher/**").hasRole("TEACHER")
                 .requestMatchers("/student/**").hasRole("STUDENT")
                 .requestMatchers("/admin/**").hasRole("ADMIN")
@@ -54,7 +59,7 @@ public class SecurityConfig {
                 .defaultSuccessUrl("/post-login", true)
             )
             .logout(logout -> logout
-                .logoutSuccessUrl("/login?logout")
+                .logoutSuccessUrl("/")
             );
 
         return http.build();
