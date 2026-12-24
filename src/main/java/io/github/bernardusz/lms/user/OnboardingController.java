@@ -1,6 +1,7 @@
 package io.github.bernardusz.lms.user;
 
 import io.github.bernardusz.lms.jooq.tables.records.UsersRecord;
+import io.github.bernardusz.lms.user.dto.ProfileForm;
 import org.jooq.DSLContext;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;

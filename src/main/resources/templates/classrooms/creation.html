@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<th:block th:replace="~{layout :: layout(
+    title = 'Classroom Creation',
+    content = ~{:: #content}
+)}">
+    <div id="content">
+        <h1>Create Classroom</h1>
+        <form th:action="@{/classrooms/creation}" method="post">
+            <div>
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name" required />
+            </div>
+            <div>
+                <label for="waliKelasUserId">Wali Kelas User ID:</label>
+                <input type="text" id="waliKelasUserId" name="waliKelasUserId" required />
+            </div>
+            <div>
+                <label for="gradeLevel">Grade Level:</label>
+                <select id="gradeLevel" name="gradeLevel" required>
+                    <option value="10">10</option>
+                    <option value="11">11</option>
+                    <option value="12">12</option>
+                    <option value="99">99</option>
+                </select>
+            </div>
+            <div>
+                <label for="hibernated">Hibernated:</label>
+                <input type="checkbox" id="hibernated" name="hibernated" />
+            </div>
+            <button type="submit">Create</button>
+        </form>
+    </div>
+</th:block>
+</html>

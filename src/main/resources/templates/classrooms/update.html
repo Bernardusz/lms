@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<th:block th:replace="~{layout :: layout(
+    title = 'Update Classroom',
+    content = ~{:: #content}
+)}">
+    <div id="content">
+        <h1>Update Classroom</h1>
+        <form th:action="@{/classrooms/{id}(id=${classroom.id})}" method="post">
+            <input type="hidden" name="_method" value="put" />
+            <div>
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name" th:value="${classroom.name}" required />
+            </div>
+            <div>
+                <label for="waliKelasUserId">Wali Kelas User ID:</label>
+                <input type="text" id="waliKelasUserId" name="waliKelasUserId" th:value="${classroom.waliKelasUserId}" required />
+            </div>
+            <div>
+                <label for="gradeLevel">Grade Level:</label>
+                <select id="gradeLevel" name="gradeLevel" required>
+                    <option value="10" th:selected="${classroom.gradeLevel == 10}">10</option>
+                    <option value="11" th:selected="${classroom.gradeLevel == 11}">11</option>
+                    <option value="12" th:selected="${classroom.gradeLevel == 12}">12</option>
+                    <option value="99" th:selected="${classroom.gradeLevel == 99}">99</option>
+                </select>
+            </div>
+            <div>
+                <label for="hibernated">Hibernated:</label>
+                <input type="checkbox" id="hibernated" name="hibernated" th:checked="${classroom.hibernated}" />
+            </div>
+            <button type="submit">Update</button>
+        </form>
+        <a th:href="@{/classrooms/{id}(id=${classroom.id})}">Cancel</a>
+    </div>
+</th:block>
+</html>

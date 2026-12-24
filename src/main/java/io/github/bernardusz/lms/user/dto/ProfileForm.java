@@ -1,4 +1,4 @@
-package io.github.bernardusz.lms.user;
+package io.github.bernardusz.lms.user.dto;
 
 import jakarta.validation.constraints.NotBlank;
 

@@ -8,6 +8,10 @@ spring:
   threads:
     virtual:
       enabled: true
+  mvc:
+    hiddenmethod:
+      filter:
+        enabled: true
 
   datasource:
     url: ${DB_URL}
