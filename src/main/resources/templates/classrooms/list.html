@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<th:block th:replace="~{layout :: layout(
+    title = 'Classrooms',
+    content = ~{:: #content}
+)}">
+    <div id="content">
+        <h1>Classrooms</h1>
+        <form th:action="@{/classrooms}" method="get">
+            <div>
+                <label for="searchQuery">Search:</label>
+                <input type="text" id="searchQuery" name="searchQuery" th:value="${searchQuery}" />
+            </div>
+            <div>
+                <label for="gradeLevel">Grade Level:</label>
+                <select id="gradeLevel" name="gradeLevel">
+                    <option value="">All</option>
+                    <option value="10" th:selected="${gradeLevel == 10}">10</option>
+                    <option value="11" th:selected="${gradeLevel == 11}">11</option>
+                    <option value="12" th:selected="${gradeLevel == 12}">12</option>
+                    <option value="99" th:selected="${gradeLevel == 99}">99</option>
+                </select>
+            </div>
+            <div>
+                <label for="hibernated">Hibernated:</label>
+                <select id="hibernated" name="hibernated">
+                    <option value="">All</option>
+                    <option value="true" th:selected="${hibernated == true}">Yes</option>
+                    <option value="false" th:selected="${hibernated == false}">No</option>
+                </select>
+            </div>
+            <button type="submit">Search</button>
+        </form>
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Grade Level</th>
+                    <th>Wali Kelas</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="classroom : ${classrooms}">
+                    <td th:text="${classroom.name}">Classroom Name</td>
+                    <td th:text="${classroom.gradeLevel}">10</td>
+                    <td th:text="${classroom.waliKelasName}">Teacher Name</td>
+                    <td>
+                        <a th:href="@{/classrooms/{id}(id=${classroom.id})}">View</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <a th:href="@{/classrooms/creation}">Create New Classroom</a>
+    </div>
+</th:block>
+</html>

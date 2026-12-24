@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<th:block th:replace="~{layout :: layout(
+    title = 'Classroom Detail',
+    content = ~{:: #content}
+)}">
+    <div id="content">
+        <h1 th:text="${classroom.name}">Classroom Name</h1>
+        <p><strong>ID:</strong> <span th:text="${classroom.id}">UUID</span></p>
+        <p><strong>Grade Level:</strong> <span th:text="${classroom.gradeLevel}">10</span></p>
+        <p><strong>Wali Kelas:</strong> <span th:text="${classroom.waliKelasName}">Teacher Name</span></p>
+        <p><strong>Hibernated:</strong> <span th:text="${classroom.hibernated}">false</span></p>
+        <div th:if="${classroom.joinCode != null}">
+            <p><strong>Join Code:</strong> <span th:text="${classroom.joinCode}">ABC123</span></p>
+        </div>
+        <a th:href="@{/classrooms}">Back to List</a>
+        <a th:href="@{/classrooms/{id}/update(id=${classroom.id})}">Update</a>
+        <form th:action="@{/classrooms/{id}(id=${classroom.id})}" method="post" style="display:inline">
+            <input type="hidden" name="_method" value="delete" />
+            <button type="submit">Delete</button>
+        </form>
+    </div>
+</th:block>
+</html>
